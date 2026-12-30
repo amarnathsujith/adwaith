@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adwaith Chandran P U — Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio opening experience for Adwaith Chandran P U featuring a cinematic scroll-linked reveal."
+  />
+
+  <!-- Google Fonts: Syne (display headings) & Inter (clean UI/body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =====================================================================
+       EASY CUSTOMIZATION TOKENS
+       Swap colors, fonts, or corner radii here to restyle the whole page.
+       ===================================================================== */
+    :root {
+      --bg: #0a0a0c;
+      --bg-elevated: #111216;
+      --text: #f5f5f7;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      --accent: #22d3ee;        /* Primary cyan glow */
+      --accent-2: #3b82f6;      /* Secondary blue glow */
+      --border: rgba(255, 255, 255, 0.1);
+      --border-accent: rgba(34, 211, 238, 0.35);
+      --radius-card: 26px;
+      --font-display: "Syne", system-ui, sans-serif;
+      --font-body: "Inter", system-ui, -apple-system, sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Base Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.28) var(--bg);
+    }
+
+    /* Clean minimal custom scrollbar (WebKit browsers) */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.26);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(34, 211, 238, 0.5);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* =====================================================================
+       ATMOSPHERE: SUBTLE FILM GRAIN + ANIMATED RADIAL AMBIENT GLOW
+       ===================================================================== */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      opacity: 0.032;
+      background-repeat: repeat;
+      background-size: 160px 160px;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .ambient-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(52% 48% at 50% 48%, rgba(34, 211, 238, 0.16), transparent 70%),
+        radial-gradient(38% 38% at 64% 58%, rgba(59, 130, 246, 0.12), transparent 72%),
+        radial-gradient(34% 32% at 34% 38%, rgba(14, 165, 233, 0.08), transparent 70%);
+      animation: ambientDrift 16s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+
+    @keyframes ambientDrift {
+      0%   { transform: translate3d(-2%, -1%, 0) scale(1); opacity: 0.85; }
+      50%  { transform: translate3d(2%, 1.5%, 0) scale(1.06); opacity: 1; }
+      100% { transform: translate3d(-1%, 2%, 0) scale(1.02); opacity: 0.88; }
+    }
+
+    /* =====================================================================
+       MINIMAL FIXED NAVBAR + HAIRLINE SCROLL PROGRESS
+       ===================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.35rem clamp(1.25rem, 4vw, 3.25rem);
+      transition: background-color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+      border-bottom: 1px solid transparent;
+    }
+
+    .navbar.is-scrolled {
+      background-color: rgba(10, 10, 12, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: rgba(255, 255, 255, 0.07);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      display: inline-flex;
+      align-items: baseline;
+    }
+
+    .logo .dot {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.4vw, 2rem);
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+      outline: none;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 80;
+      pointer-events: none;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      will-change: transform;
+    }
+
+    /* =====================================================================
+       PINNED HERO TRACK (~220vh scroll distance, sticky 100svh stage)
+       ===================================================================== */
+    .hero-track {
+      position: relative;
+      height: 220vh;
+      background-color: var(--bg);
+    }
+
+    .hero-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 1.25rem 3.5rem;
+    }
+
+    /* Centered Visual Reveal Card (scales from 0.8 -> 1 as text splits) */
+    .visual-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 560px;
+      pointer-events: none;
+    }
+
+    .visual-card {
+      position: relative;
+      width: min(78vw, 390px);
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background:
+        radial-gradient(120% 90% at 50% 10%, rgba(34, 211, 238, 0.24), transparent 55%),
+        radial-gradient(90% 80% at 80% 90%, rgba(59, 130, 246, 0.2), transparent 60%),
+        linear-gradient(160deg, #16181f 0%, #0d0e12 60%, #090a0d 100%);
+      box-shadow:
+        0 32px 90px -24px rgba(0, 0, 0, 0.85),
+        0 0 60px -20px rgba(34, 211, 238, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      opacity: 0;
+      transform: scale(0.8) translate3d(0, 18px, 0);
+      will-change: transform, opacity;
+    }
+
+    /* Subtle abstract geometric silhouette inside the card */
+    .visual-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 38px 38px;
+      mask-image: radial-gradient(circle at 50% 50%, black 22%, transparent 78%);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, black 22%, transparent 78%);
+    }
+
+    .geo-orbit {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .geo-ring {
+      position: absolute;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      animation: slowRotate 24s linear infinite;
+    }
+
+    .geo-ring--outer {
+      width: 72%;
+      aspect-ratio: 1;
+      border-color: rgba(255, 255, 255, 0.12);
+      border-top-color: rgba(34, 211, 238, 0.55);
+    }
+
+    .geo-ring--inner {
+      width: 48%;
+      aspect-ratio: 1;
+      border-style: dashed;
+      border-color: rgba(34, 211, 238, 0.38);
+      animation-direction: reverse;
+      animation-duration: 18s;
+    }
+
+    .geo-core {
+      position: relative;
+      width: 24%;
+      aspect-ratio: 1;
+      border-radius: 28%;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.85), rgba(59, 130, 246, 0.72));
+      box-shadow: 0 0 42px rgba(34, 211, 238, 0.5);
+    }
+
+    @keyframes slowRotate {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .card-caption {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      right: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(245, 245, 247, 0.65);
+    }
+
+    /* Optional real image styling if you swap in a photo */
+    .visual-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Tagline & Action Pills beneath the visual card */
+    .reveal-meta {
+      margin-top: 1.6rem;
+      text-align: center;
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
+      will-change: transform, opacity;
+      pointer-events: auto;
+    }
+
+    .tagline {
+      /* Easily change this text in the HTML below */
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-bottom: 1.15rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1.45rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: transform 0.25s var(--ease-out), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .pill-btn--primary {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      color: #06080c;
+      font-weight: 600;
+      box-shadow: 0 8px 28px -8px rgba(34, 211, 238, 0.6);
+    }
+
+    .pill-btn--primary:hover {
+      box-shadow: 0 12px 34px -6px rgba(34, 211, 238, 0.8);
+    }
+
+    .pill-btn--ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+    }
+
+    .pill-btn--ghost:hover {
+      border-color: var(--border-accent);
+      background: rgba(34, 211, 238, 0.08);
+    }
+
+    /* Oversized Split Display Typography */
+    .hero-type {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      padding: 0 1rem;
+      user-select: none;
+    }
+
+    .display-line {
+      font-family: var(--font-display);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+      will-change: transform, opacity;
+      text-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .display-line--top {
+      font-size: clamp(2.3rem, 10.2vw, 10rem);
+      color: var(--text);
+    }
+
+    .display-line--bottom {
+      font-size: clamp(1.45rem, 6.2vw, 6.4rem);
+      background: linear-gradient(90deg, #f5f5f7 0%, #67e8f9 55%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-top: 0.08em;
+    }
+
+    /* Bottom-center Scroll Indicator */
+    .scroll-cue {
+      position: absolute;
+      bottom: clamp(1.4rem, 3.2vh, 2.4rem);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+
+    .scroll-line {
+      position: relative;
+      width: 1px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .scroll-line::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent, var(--accent));
+      animation: scrollPulse 1.9s var(--ease-out) infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%   { transform: translateY(-100%); opacity: 0; }
+      35%  { opacity: 1; }
+      100% { transform: translateY(100%); opacity: 0; }
+    }
+
+    /* =====================================================================
+       NEXT SECTION: ABOUT / SELECTED WORK (Seamless unpin transition)
+       ===================================================================== */
+    .content-section {
+      position: relative;
+      z-index: 10;
+      background: linear-gradient(180deg, var(--bg) 0%, #0d0f14 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: clamp(5rem, 11vw, 9rem) clamp(1.25rem, 5vw, 4rem);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.8vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      max-width: 18ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-lead {
+      font-size: clamp(1rem, 1.45vw, 1.15rem);
+      line-height: 1.75;
+      color: var(--text-muted);
+      max-width: 62ch;
+      margin-bottom: 3.5rem;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .work-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.75rem;
+      transition: transform 0.35s var(--ease-out), border-color 0.35s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
+    }
+
+    .work-index {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .work-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-top: 0.45rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .work-card p {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .work-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 2.5rem clamp(1.25rem, 5vw, 4rem);
+      background: var(--bg);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* Upward Scroll Reveal for below-the-fold elements */
+    .reveal-up {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+      will-change: opacity, transform;
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Mobile Refinements */
+    @media (max-width: 768px) {
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-track {
+        height: 200vh;
+      }
+
+      .visual-card {
+        width: min(76vw, 310px);
+        aspect-ratio: 4 / 4.7;
+      }
+    }
+
+    /* Accessibility: Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .ambient-glow,
+      .geo-ring,
+      .scroll-line::after {
+        animation: none !important;
+      }
+      .hero-track {
+        height: auto;
+      }
+      .hero-stage {
+        position: relative;
+        height: auto;
+        min-height: 100svh;
+        flex-direction: column;
+        gap: 2.5rem;
+      }
+      .hero-type {
+        position: relative;
+        inset: auto;
+      }
+      .display-line,
+      .visual-card,
+      .reveal-meta,
+      .reveal-up {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .scroll-cue {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Faint self-contained film grain overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Top scroll progress hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Minimal Fixed Navigation -->
+  <header class="navbar" id="navbar">
+    <a href="#top" class="logo" aria-label="Adwaith Chandran P U home">
+      AC<span class="dot">.</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- =================================================================
+         PINNED CINEMATIC HERO (~220vh scroll distance)
+         ================================================================= -->
+    <section class="hero-track" id="heroTrack" aria-label="Portfolio introduction">
+      <div class="hero-stage">
+        <!-- Animated ambient radial glow -->
+        <div class="ambient-glow" id="ambientGlow" aria-hidden="true"></div>
+
+        <!-- Split-scrolling display typography -->
+        <div class="hero-type" aria-hidden="false">
+          <h1 class="display-line display-line--top" id="lineTop">ADWAITH</h1>
+          <div class="display-line display-line--bottom" id="lineBottom">CHANDRAN P U</div>
+        </div>
+
+        <!-- Centered visual reveal card + tagline + CTAs -->
+        <div class="visual-stage">
+          <div class="visual-card" id="visualCard">
+            <!--
+              REPLACE WITH YOUR PHOTO:
+              Delete the .geo-orbit block below and uncomment:
+              <img src="your-photo.jpg" alt="Adwaith Chandran P U" />
+            -->
+            <div class="geo-orbit" aria-hidden="true">
+              <div class="geo-ring geo-ring--outer"></div>
+              <div class="geo-ring geo-ring--inner"></div>
+              <div class="geo-core"></div>
+            </div>
+            <div class="card-caption" aria-hidden="true">
+              <span>Portfolio</span>
+              <span>2026</span>
+            </div>
+          </div>
+
+          <div class="reveal-meta" id="revealMeta">
+            <!-- Easily edit your tagline here -->
+            <p class="tagline">Creative Developer &amp; Designer</p>
+            <div class="cta-row">
+              <a href="#work" class="pill-btn pill-btn--primary">View Work</a>
+              <a href="#contact" class="pill-btn pill-btn--ghost">Get in Touch</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle downward scroll cue -->
+        <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+          <span>Scroll to explore</span>
+          <div class="scroll-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         NEXT SECTION: ABOUT / SELECTED WORK
+         ================================================================= -->
+    <section class="content-section" id="about">
+      <div class="container">
+        <p class="eyebrow reveal-up">About</p>
+        <h2 class="section-title reveal-up">Crafting thoughtful brands, stories &amp; digital experiences.</h2>
+        <p class="section-lead reveal-up">
+          I'm Adwaith Chandran P U—a curious mind bringing together creative thinking,
+          brand storytelling, and analytical insights. Replace this placeholder copy with
+          your own story, specialties, and background.
+        </p>
+
+        <div id="work" class="work-grid">
+          <article class="work-card reveal-up">
+            <div>
+              <span class="work-index">01</span>
+              <h3>Selected Project One</h3>
+              <p>
+                A clean placeholder card for your featured case study, campaign launch,
+                or digital design showcase. Swap in your title, summary, and link.
+              </p>
+            </div>
+            <div class="work-meta">
+              <span>Strategy · Design</span>
+              <span>2026</span>
+            </div>
+          </article>
+
+          <article class="work-card reveal-up">
+            <div>
+              <span class="work-index">02</span>
+              <h3>Selected Project Two</h3>
+              <p>
+                Highlight the problem, your creative approach, and the measurable impact
+                you delivered across marketing, analytics, or product experience.
+              </p>
+            </div>
+            <div class="work-meta">
+              <span>Analytics · Campaigns</span>
+              <span>2025</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="footer-inner">
+      <span>© 2026 Adwaith Chandran P U. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="mailto:adwaithchandrenadwaith@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/adwaith-pu-2180492a7" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       SILKY 60FPS SCROLL-LINKED ENGINE (Pure Vanilla JS + rAF Lerp)
+       Zero external dependencies — works offline and in any browser.
+       ===================================================================== -->
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const navbar = document.getElementById('navbar');
+      const progressBar = document.getElementById('scrollProgress');
+      const heroTrack = document.getElementById('heroTrack');
+      const lineTop = document.getElementById('lineTop');
+      const lineBottom = document.getElementById('lineBottom');
+      const visualCard = document.getElementById('visualCard');
+      const revealMeta = document.getElementById('revealMeta');
+      const scrollCue = document.getElementById('scrollCue');
+      const ambientGlow = document.getElementById('ambientGlow');
+
+      // Utility helpers
+      const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+      const range = (p, start, end) => clamp((p - start) / (end - start), 0, 1);
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+      const lerp = (a, b, t) => a + (b - a) * t;
+
+      // Scroll state for smooth inertial interpolation
+      let currentProgress = 0;
+      let targetProgress = 0;
+      let rafId = null;
+
+      function computeTargetProgress() {
+        const rect = heroTrack.getBoundingClientRect();
+        const scrollable = Math.max(1, rect.height - window.innerHeight);
+        return clamp(-rect.top / scrollable, 0, 1);
+      }
+
+      function applyHeroTransforms(p) {
+        const isMobile = window.innerWidth <= 768;
+        const maxDriftVw = isMobile ? 13 : 19;
+
+        // 1. Scroll cue fades away early (0% -> 18%)
+        const cueOpacity = 1 - easeOutCubic(range(p, 0, 0.18));
+        scrollCue.style.opacity = cueOpacity.toFixed(4);
+        scrollCue.style.transform = `translate3d(-50%, ${(1 - cueOpacity) * 14}px, 0)`;
+
+        // 2. Display lines split horizontally in opposite directions (0% -> 78%)
+        const splitT = easeOutCubic(range(p, 0.02, 0.78));
+        const topX = -splitT * maxDriftVw;
+        const bottomX = splitT * maxDriftVw;
+        const topScale = lerp(1, 1.09, splitT);
+        const bottomScale = lerp(1, 1.06, splitT);
+        const textOpacity = lerp(1, 0.07, easeOutCubic(range(p, 0.08, 0.62)));
+
+        lineTop.style.transform = `translate3d(${topX.toFixed(3)}vw, ${(-splitT * 2.2).toFixed(3)}vh, 0) scale(${topScale.toFixed(4)})`;
+        lineTop.style.opacity = textOpacity.toFixed(4);
+
+        lineBottom.style.transform = `translate3d(${bottomX.toFixed(3)}vw, ${(splitT * 2.2).toFixed(3)}vh, 0) scale(${bottomScale.toFixed(4)})`;
+        lineBottom.style.opacity = textOpacity.toFixed(4);
+
+        // 3. Visual card scales up smoothly from 0.8 -> 1 (8% -> 70%)
+        const cardT = easeOutCubic(range(p, 0.08, 0.7));
+        const cardScale = lerp(0.8, 1, cardT);
+        const cardY = lerp(22, 0, cardT);
+        visualCard.style.opacity = cardT.toFixed(4);
+        visualCard.style.transform = `translate3d(0, ${cardY.toFixed(2)}px, 0) scale(${cardScale.toFixed(4)})`;
+
+        // 4. Tagline & CTA pills fade up cleanly beneath the card (46% -> 88%)
+        const metaT = easeOutCubic(range(p, 0.46, 0.88));
+        const metaY = lerp(24, 0, metaT);
+        revealMeta.style.opacity = metaT.toFixed(4);
+        revealMeta.style.transform = `translate3d(0, ${metaY.toFixed(2)}px, 0)`;
+
+        // 5. Subtle ambient glow expansion
+        ambientGlow.style.opacity = lerp(0.82, 1, cardT).toFixed(4);
+      }
+
+      function updateGlobalChrome() {
+        const scrollY = window.scrollY;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const globalProgress = clamp(scrollY / maxScroll, 0, 1);
+
+        progressBar.style.transform = `scaleX(${globalProgress.toFixed(5)})`;
+        navbar.classList.toggle('is-scrolled', scrollY > 28);
+      }
+
+      function tick() {
+        currentProgress = lerp(currentProgress, targetProgress, 0.14);
+
+        if (Math.abs(targetProgress - currentProgress) < 0.0005) {
+          currentProgress = targetProgress;
+        }
+
+        applyHeroTransforms(currentProgress);
+        updateGlobalChrome();
+
+        if (Math.abs(targetProgress - currentProgress) >= 0.0005) {
+          rafId = window.requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function onScroll() {
+        if (reducedMotion) {
+          updateGlobalChrome();
+          return;
+        }
+        targetProgress = computeTargetProgress();
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(tick);
+        }
+      }
+
+      // Initialize hero state
+      if (reducedMotion) {
+        updateGlobalChrome();
+      } else {
+        targetProgress = computeTargetProgress();
+        currentProgress = targetProgress;
+        applyHeroTransforms(currentProgress);
+        updateGlobalChrome();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
+      }
+
+      // Reveal below-the-fold sections cleanly once per element
+      const revealEls = document.querySelectorAll('.reveal-up');
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script>
+</body>
+</html>
