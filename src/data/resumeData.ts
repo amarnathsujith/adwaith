@@ -90,8 +90,8 @@ export const resumeData: ResumeData = {
     phone: '+91-9747298017',
     phoneHref: 'tel:+919747298017',
     email: 'adwaithchandrenadwaith@gmail.com',
-    linkedinUrl: 'https://www.linkedin.com/in/adwaith-pu-2180492a7',
-    linkedinLabel: 'linkedin.com/in/adwaith-pu-2180492a7',
+    linkedinUrl: 'https://www.linkedin.com/in/adwaith-chandran-p-u-2180492a7/',
+    linkedinLabel: 'linkedin.com/in/adwaith-chandran-p-u-2180492a7',
   },
   summary:
     'Marketing graduate (MBA) with experience in demand generation, lead generation, and inside sales. Supported lead outreach, follow-ups, and pipeline movement at Testhouse India, working with sales and marketing teams to drive conversions. Currently a Marketing Intern in Demand Generation, combining lead generation with SEO and content support. Familiar with Google Analytics, Meta Business Suite, MS Excel, Power BI, and Canva for campaign tracking. Seeking a demand generation role to drive pipeline growth.',
